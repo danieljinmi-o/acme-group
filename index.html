@@ -25,11 +25,14 @@ button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
 :focus-visible{outline:2px solid #6a8cff;outline-offset:3px;border-radius:4px}
 
 /* Buttons */
-.btn{display:inline-flex;align-items:center;gap:16px;background:var(--btn);color:#fff;border-radius:4px;padding:16px 24px;font-size:16px;font-weight:500;transition:background .2s}
-.btn:hover{background:#000}
-.btn svg{width:16px;height:16px;flex:none}
+.btn{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;gap:16px;background:var(--btn);color:#fff;border:1px solid var(--btn);border-radius:4px;padding:16px 24px;font-size:16px;font-weight:500;transition:color .35s ease,border-color .35s ease}
+.btn::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:translateX(-101%);transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.btn:hover,.btn:focus-visible{color:#111}
+.btn:hover::before,.btn:focus-visible::before{transform:none}
+.btn svg{width:16px;height:16px;flex:none;transition:transform .35s ease}
+.btn:hover svg{transform:translateX(3px)}
 .btn.sm{padding:9px 16px;font-size:14px;gap:12px}
-.dark .btn{background:#2a2a2a}.dark .btn:hover{background:#3a3a3a}
+.dark .btn{background:#2a2a2a;border-color:#2a2a2a}.dark .btn:hover{border-color:#fff}
 
 /* Nav */
 header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px dashed #c9c9c9}
@@ -105,15 +108,21 @@ header{position:sticky;top:0;z-index:20;background:#fff;border-bottom:1px dashed
 .step-body p{margin:0 50px 12px 0;color:#5b5b5b;font-size:14px;line-height:1.3}
 .framework img{width:100%;aspect-ratio:492/400;object-fit:cover;border-radius:4px}
 
-/* Scorecard */
-.score-band{padding:40px 0 50px}
-.score{position:relative;display:grid;grid-template-columns:426px 1fr;background:#474747;border-radius:4px;overflow:hidden;color:#fff;width:min(1060px,100% - 32px);margin-inline:auto}
-.score .photo{position:relative}
-.score .photo img{width:100%;height:100%;object-fit:cover;object-position:30% center}
-.score .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,transparent 60%,#474747)}
-.score .txt{padding:70px 32px 66px 0}
-.score h2{font-size:clamp(30px,3.6vw,44px);line-height:1.15;margin:0 0 6px}
-.score p{margin:0 0 12px;font-size:15px;line-height:1.3}
+/* Final CTA */
+.cta{background:#262626;color:#fff;padding:50px 0}
+.cta .wrap{display:grid;grid-template-columns:minmax(0,1fr) 522px;gap:60px;align-items:center}
+.cta h2{font-size:clamp(30px,3.2vw,34px);line-height:1.15;margin:0 0 6px}
+.cta p{margin:0 0 12px;font-size:15px;line-height:1.4;max-width:445px}
+.cta img{width:100%;aspect-ratio:522/359;object-fit:cover;border-radius:6px}
+.cta-btn{display:inline-flex;gap:6px}
+.cta-btn>span{position:relative;isolation:isolate;overflow:hidden;display:inline-flex;align-items:center;justify-content:center;height:36px;border:1px solid #8a8a8a;border-radius:4px;color:#fff;font-size:14px;transition:color .35s ease,border-color .35s ease}
+.cta-btn .box{width:36px}
+.cta-btn .box svg{width:16px;height:16px}
+.cta-btn .lbl{padding:0 15px}
+.cta-btn>span::before{content:"";position:absolute;inset:0;z-index:-1;background:#fff;transform:translateX(-101%);transition:transform .4s cubic-bezier(.65,0,.35,1)}
+.cta-btn .lbl::before{transition-delay:.08s}
+.cta-btn:hover>span,.cta-btn:focus-visible>span{color:#111;border-color:#fff}
+.cta-btn:hover>span::before,.cta-btn:focus-visible>span::before{transform:none}
 
 /* Footer */
 footer{padding:80px 0 120px}
@@ -130,7 +139,7 @@ footer u{text-underline-offset:2px}
 @media (max-width:1100px){
   .hero,.framework .wrap{grid-template-columns:1fr 1fr;gap:40px}
   .services .wrap{grid-template-columns:1fr 1.3fr}
-  .score{grid-template-columns:38% 1fr}
+  .cta .wrap{grid-template-columns:1fr 1fr;gap:40px}
   .fgrid{grid-template-columns:1.2fr 1fr 1fr 1.2fr;gap:24px}
 }
 @media (max-width:900px){
@@ -166,15 +175,12 @@ footer u{text-underline-offset:2px}
   .step-body p{font-size:12px;margin-right:0}
   .arrow{width:30px;height:30px}
   .framework img{aspect-ratio:355/290}
-  .score-band{padding:30px 0 40px}
-  .score{grid-template-columns:1fr;width:min(1080px,100% - 32px)}
-  .score .photo{aspect-ratio:355/360}
-  .score .photo img{object-position:center 20%}
-  .score .photo::after{background:linear-gradient(180deg,transparent 80%,#474747)}
-  .score .txt{padding:6px 16px 16px}
-  .score h2{font-size:34px}
-  .score p{font-size:14px}
-  .score .btn{display:flex;justify-content:center;font-size:14px;padding:14px}
+  .cta{padding:40px 0 44px}
+  .cta .wrap{grid-template-columns:1fr;gap:24px}
+  .cta .media{order:-1}
+  .cta img{aspect-ratio:355/300;object-position:center 25%}
+  .cta h2{font-size:30px}
+  .cta p{font-size:14px}
   footer{padding:56px 0 70px}
   .fgrid{grid-template-columns:1fr;gap:26px}
   .fgrid .about{font-size:11px;max-width:220px}
@@ -274,14 +280,17 @@ footer u{text-underline-offset:2px}
     </div>
   </section>
 
-  <section class="score-band" id="audit">
-    <div class="score">
-      <div class="photo"><img src="img/scorecard.jpg" alt="Smiling professional with arms crossed in a bright office" loading="lazy" width="1600" height="1067"></div>
-      <div class="txt">
+  <section class="cta" id="audit">
+    <div class="wrap">
+      <div>
         <h2 class="serif">Get Your "Chaos-to-Clarity" Scorecard!</h2>
         <p>We don’t do discovery calls; we do Strategy Audits. In 20 minutes, we’ll identify the exact manual process that will break when you double your volume. If we can't find a way to save you at least 10 hours a week, the coffee is on us.</p>
-        <a class="btn sm" href="#footer">Claim Your 20-Min Audit <svg><use href="#chev"/></svg></a>
+        <a class="cta-btn" href="#footer">
+          <span class="box" aria-hidden="true"><svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M4 2.5v6.5a1.5 1.5 0 0 0 1.5 1.5H13M10 7.5l3 3-3 3"/></svg></span>
+          <span class="lbl">Claim Your 20-Min Audit</span>
+        </a>
       </div>
+      <div class="media"><img src="img/scorecard.jpg" alt="Smiling professional with arms crossed in a bright office" loading="lazy" width="1600" height="1067"></div>
     </div>
   </section>
 </main>
@@ -332,7 +341,7 @@ footer u{text-underline-offset:2px}
   mnav.addEventListener('click',e=>{if(e.target.closest('a')){mnav.classList.remove('show');burger.setAttribute('aria-expanded','false')}});
 
   // Fade in text, staggered within each group
-  const groups=['.hero h1, .hero p, .hero .btn','.pill','.statement','.cards .card','.services h2, .services .sub, .services .btn','.acc-item','.framework h2','.step','.score h2, .score p, .score .btn','.fgrid > div'];
+  const groups=['.hero h1, .hero p, .hero .btn','.pill','.statement','.cards .card','.services h2, .services .sub, .services .btn','.acc-item','.framework h2','.step','.cta h2, .cta p, .cta-btn','.fgrid > div'];
   const targets=[];
   groups.forEach(sel=>document.querySelectorAll(sel).forEach((el,i)=>{el.classList.add('fade');el.style.setProperty('--d',(i*0.12)+'s');targets.push(el)}));
   if(document.documentElement.classList.contains('anim')){
